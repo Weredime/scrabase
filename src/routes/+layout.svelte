@@ -48,6 +48,8 @@
 			<h2>About</h2>
 			<ul>
 				<li><a href="/docs">API docs</a></li>
+				<li><a href="https://scratch.mit.edu/discuss/topic/915521/" rel="noopener">Forum topic</a></li>
+				<li><a href="https://github.com/Weredime/scrabase" rel="noopener">GitHub</a></li>
 				<li><a href={creditsHref()}>Credits</a></li>
 				<li><a href={termsHref()}>Terms</a></li>
 				<li><a href={privacyHref()}>Privacy</a></li>
