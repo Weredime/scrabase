@@ -59,7 +59,7 @@
 	</div>
 	<div class="hero-art" aria-hidden="true">
 		<!-- Rendered once with scratchblocks (Scratch 3 style), so the page doesn't load the library. -->
-		<img src="{assets}/brand/hero-script.svg" alt="" width="356" height="322" />
+		<img src="{assets}/images/hero-script.svg" alt="" width="356" height="322" />
 	</div>
 </section>
 

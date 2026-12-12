@@ -2,6 +2,7 @@
   "name": "scrabase-app",
   "version": "1.0.0",
   "private": true,
+  "license": "AGPL-3.0-only",
   "type": "module",
   "description": "Scrabase web app: an unofficial archive and statistics site for Scratch, served at /app",
   "scripts": {

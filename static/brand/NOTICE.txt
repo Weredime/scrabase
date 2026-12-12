@@ -1,0 +1,5 @@
+The Scrabase name and logo, and the files in this folder, are
+Copyright (c) Gositha Ranadewa 2026. All rights reserved.
+
+They are not covered by the GNU Affero General Public License that applies to
+the rest of this repository. Don't use them for your own version of the site.
