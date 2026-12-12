@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 120 138" role="img" aria-label="Scrabase">
+<title>Scrabase</title>
+<g transform="translate(0,0) scale(1.0)">
+<g fill="#5c0f18" stroke="#5c0f18" stroke-width="12" stroke-linejoin="round"><path d="M8,0 H14 l4,5 h12 l4,-5 H88 a8,8 0 0 1 8,8 V26 a8,8 0 0 1 -8,8 H34 l-4,5 h-12 l-4,-5 H8 a8,8 0 0 1 -8,-8 V8 a8,8 0 0 1 8,-8 Z"/><path d="M8,40 H14 l4,5 h12 l4,-5 H88 a8,8 0 0 1 8,8 V66 a8,8 0 0 1 -8,8 H34 l-4,5 h-12 l-4,-5 H8 a8,8 0 0 1 -8,-8 V48 a8,8 0 0 1 8,-8 Z"/><path d="M8,80 H14 l4,5 h12 l4,-5 H88 a8,8 0 0 1 8,8 V106 a8,8 0 0 1 -8,8 H34 l-4,5 h-12 l-4,-5 H8 a8,8 0 0 1 -8,-8 V88 a8,8 0 0 1 8,-8 Z"/></g>
+<path d="M8,0 H14 l4,5 h12 l4,-5 H88 a8,8 0 0 1 8,8 V26 a8,8 0 0 1 -8,8 H34 l-4,5 h-12 l-4,-5 H8 a8,8 0 0 1 -8,-8 V8 a8,8 0 0 1 8,-8 Z" fill="#c0262f" stroke="#e8545b" stroke-width="3" stroke-linejoin="round"/>
+<rect x="12" y="13" width="46" height="8" rx="4" fill="#ffffff" opacity=".9"/>
+<circle cx="72" cy="17" r="5" fill="#ffffff" opacity=".9"/>
+<path d="M8,40 H14 l4,5 h12 l4,-5 H88 a8,8 0 0 1 8,8 V66 a8,8 0 0 1 -8,8 H34 l-4,5 h-12 l-4,-5 H8 a8,8 0 0 1 -8,-8 V48 a8,8 0 0 1 8,-8 Z" fill="#a81f28" stroke="#e8545b" stroke-width="3" stroke-linejoin="round"/>
+<rect x="12" y="53" width="46" height="8" rx="4" fill="#ffffff" opacity=".9"/>
+<circle cx="72" cy="57" r="5" fill="#ffffff" opacity=".9"/>
+<path d="M8,80 H14 l4,5 h12 l4,-5 H88 a8,8 0 0 1 8,8 V106 a8,8 0 0 1 -8,8 H34 l-4,5 h-12 l-4,-5 H8 a8,8 0 0 1 -8,-8 V88 a8,8 0 0 1 8,-8 Z" fill="#8f1a22" stroke="#e8545b" stroke-width="3" stroke-linejoin="round"/>
+<rect x="12" y="93" width="46" height="8" rx="4" fill="#ffffff" opacity=".9"/>
+<circle cx="72" cy="97" r="5" fill="#ffffff" opacity=".9"/>
+</g>
+</svg>

@@ -1,0 +1,713 @@
+/* Scrabase design system: playful, built from Scratch-style blocks.
+
+   Every surface is a "block": rounded, with a darker bottom edge so it looks
+   like something you could snap together, and a puzzle notch on cards.
+   Sections are colour-coded like Scratch's block categories (users blue,
+   projects orange, studios purple, forums green, comments pink, stats
+   yellow); Scrabase red is the brand colour for the header and main actions.
+   Headings and numbers are set in Fredoka (rounded, matching the logo);
+   body text stays in a plain system face so long forum posts read easily. */
+
+@font-face {
+	font-family: 'Fredoka';
+	src: url('/fonts/fredoka-latin.woff2') format('woff2');
+	font-weight: 400 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+:root {
+	color-scheme: light;
+	--font: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+	--display: 'Fredoka', 'Trebuchet MS', var(--font);
+
+	/* Brand */
+	--brand: #a51d2d;
+	--brand-hover: #8c1826;
+	--brand-press: #741320;
+	--brand-edge: #6a111c; /* the darker bottom edge of red blocks */
+	--on-brand: #ffffff;
+
+	/* Categories (white text on each is at least 4.9:1) */
+	--c-users: #3168cf;
+	--c-users-edge: #224d93;
+	--c-users-soft: #e8f0fd;
+	--c-projects: #b9530a;
+	--c-projects-edge: #833a06;
+	--c-projects-soft: #fdeee2;
+	--c-studios: #7a4fd6;
+	--c-studios-edge: #55369a;
+	--c-studios-soft: #f0eafd;
+	--c-forums: #2a7f39;
+	--c-forums-edge: #1c5927;
+	--c-forums-soft: #e5f4e8;
+	--c-comments: #c03b8a;
+	--c-comments-edge: #882861;
+	--c-comments-soft: #fbe8f3;
+	--c-stats: #ffc533; /* dark text on this one */
+	--c-stats-edge: #cc9100;
+	--c-stats-soft: #fff6dc;
+
+	/* Surfaces */
+	--page: #f3f5fb;
+	--page-dots: #dfe4f0;
+	--surface: #ffffff;
+	--surface-2: #f7f8fc;
+	--surface-3: #eef1f8;
+	--border: #e1e5ef;
+	--border-strong: #c9d0df;
+	--edge: #d3d9e6; /* bottom edge of white blocks */
+	--shadow: 0 1px 2px rgba(30, 40, 80, 0.05), 0 6px 18px rgba(30, 40, 80, 0.05);
+
+	/* Text */
+	--ink: #1f2333;
+	--ink-2: #4a5068;
+	--muted: #6b718a;
+	--link: #a51d2d;
+	--focus: #3168cf;
+
+	--accent-soft: #fbe5e8;
+	--accent-ink: #8c1826;
+
+	/* Charts */
+	--series: #a51d2d;
+	--series-soft: rgba(165, 29, 45, 0.1);
+	--grid: #e8ebf3;
+	--axis: #c9d0df;
+
+	--ok: #1d6b33;
+	--warn-bg: #fff4d6;
+	--warn-ink: #6b4e00;
+
+	/* Shape and space */
+	--radius: 18px;
+	--radius-sm: 12px;
+	--col: 1200px;
+	--gutter: 24px;
+	--gap: 24px;
+	--section: 48px;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme='light']) {
+		color-scheme: dark;
+		--brand: #c4283a;
+		--brand-hover: #d23447;
+		--brand-press: #a51d2d;
+		--brand-edge: #7a1320;
+		--c-users-soft: #1b2740;
+		--c-projects-soft: #33210f;
+		--c-studios-soft: #261d3d;
+		--c-forums-soft: #15291a;
+		--c-comments-soft: #331a2a;
+		--c-stats-soft: #332a10;
+		--page: #12141c;
+		--page-dots: #1d2130;
+		--surface: #1b1e2a;
+		--surface-2: #202434;
+		--surface-3: #272c3e;
+		--border: #2e3447;
+		--border-strong: #3d4560;
+		--edge: #0c0e15;
+		--shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+		--ink: #eef0f7;
+		--ink-2: #c3c8da;
+		--muted: #9aa1ba;
+		--link: #ff8a96;
+		--focus: #7aa7ff;
+		--accent-soft: #3a1c24;
+		--accent-ink: #ffb3bc;
+		--series: #ff7b89;
+		--series-soft: rgba(255, 123, 137, 0.14);
+		--grid: #262b3b;
+		--axis: #3d4560;
+		--ok: #7fd49a;
+		--warn-bg: #3b3012;
+		--warn-ink: #f3d27a;
+	}
+}
+:root[data-theme='dark'] {
+	color-scheme: dark;
+	--brand: #c4283a;
+	--brand-hover: #d23447;
+	--brand-press: #a51d2d;
+	--brand-edge: #7a1320;
+	--c-users-soft: #1b2740;
+	--c-projects-soft: #33210f;
+	--c-studios-soft: #261d3d;
+	--c-forums-soft: #15291a;
+	--c-comments-soft: #331a2a;
+	--c-stats-soft: #332a10;
+	--page: #12141c;
+	--page-dots: #1d2130;
+	--surface: #1b1e2a;
+	--surface-2: #202434;
+	--surface-3: #272c3e;
+	--border: #2e3447;
+	--border-strong: #3d4560;
+	--edge: #0c0e15;
+	--shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+	--ink: #eef0f7;
+	--ink-2: #c3c8da;
+	--muted: #9aa1ba;
+	--link: #ff8a96;
+	--focus: #7aa7ff;
+	--accent-soft: #3a1c24;
+	--accent-ink: #ffb3bc;
+	--series: #ff7b89;
+	--series-soft: rgba(255, 123, 137, 0.14);
+	--grid: #262b3b;
+	--axis: #3d4560;
+	--ok: #7fd49a;
+	--warn-bg: #3b3012;
+	--warn-ink: #f3d27a;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	margin: 0;
+	/* a faint dot grid, like the Scratch editor's stage backdrop */
+	background-color: var(--page);
+	background-image: radial-gradient(var(--page-dots) 1.2px, transparent 1.2px);
+	background-size: 22px 22px;
+	color: var(--ink);
+	font-family: var(--font);
+	font-size: 16px;
+	line-height: 1.6;
+	overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+	font-family: var(--display);
+	font-weight: 600;
+	line-height: 1.15;
+	margin: 0 0 0.55em;
+	overflow-wrap: anywhere;
+}
+h1 {
+	font-size: 2.6rem;
+	letter-spacing: -0.01em;
+}
+h2 {
+	font-size: 1.55rem;
+}
+h3 {
+	font-size: 1.2rem;
+}
+p {
+	margin: 0 0 0.75em;
+}
+
+a {
+	color: var(--link);
+	text-decoration: none;
+	font-weight: 600;
+}
+a:hover {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+:focus-visible {
+	outline: 3px solid var(--focus);
+	outline-offset: 2px;
+	border-radius: 6px;
+}
+
+img {
+	max-width: 100%;
+}
+
+.wrap {
+	width: 100%;
+	max-width: calc(var(--col) + 2 * var(--gutter));
+	margin: 0 auto;
+	padding: 0 var(--gutter);
+}
+
+/* A small coloured label above a heading. */
+.eyebrow {
+	display: inline-block;
+	font-family: var(--display);
+	font-weight: 600;
+	font-size: 0.85rem;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--muted);
+	margin-bottom: 6px;
+}
+
+/* ---- Blocks ---------------------------------------------------------------
+   .box is a white block: rounded, a darker bottom edge, a puzzle notch on top.
+   Add data-cat="users|projects|studios|forums|comments|stats" for a coloured
+   top edge and notch. */
+.box {
+	--cat: var(--border-strong);
+	--cat-soft: var(--surface-2);
+	position: relative;
+	background: var(--surface);
+	border: 2px solid var(--border);
+	border-bottom-width: 5px;
+	border-bottom-color: var(--edge);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow);
+	margin-bottom: var(--gap);
+	min-width: 0;
+}
+.box[data-cat] {
+	border-top-color: var(--cat);
+	border-top-width: 4px;
+}
+.box[data-cat]::before {
+	/* the puzzle notch */
+	content: '';
+	position: absolute;
+	top: -4px;
+	left: 28px;
+	width: 40px;
+	height: 8px;
+	background: var(--cat);
+	border-radius: 0 0 8px 8px;
+}
+/* Charts inside a category card draw in that category's colour. Yellow is too
+   light against white for bars and lines (under 3:1), so stats cards keep red. */
+.box[data-cat]:not([data-cat='stats']):not([data-cat='brand']) {
+	--series: var(--cat);
+	--series-soft: color-mix(in srgb, var(--cat) 13%, transparent);
+}
+[data-cat='users'] {
+	--cat: var(--c-users);
+	--cat-edge: var(--c-users-edge);
+	--cat-soft: var(--c-users-soft);
+}
+[data-cat='projects'] {
+	--cat: var(--c-projects);
+	--cat-edge: var(--c-projects-edge);
+	--cat-soft: var(--c-projects-soft);
+}
+[data-cat='studios'] {
+	--cat: var(--c-studios);
+	--cat-edge: var(--c-studios-edge);
+	--cat-soft: var(--c-studios-soft);
+}
+[data-cat='forums'] {
+	--cat: var(--c-forums);
+	--cat-edge: var(--c-forums-edge);
+	--cat-soft: var(--c-forums-soft);
+}
+[data-cat='comments'] {
+	--cat: var(--c-comments);
+	--cat-edge: var(--c-comments-edge);
+	--cat-soft: var(--c-comments-soft);
+}
+[data-cat='stats'] {
+	--cat: var(--c-stats);
+	--cat-edge: var(--c-stats-edge);
+	--cat-soft: var(--c-stats-soft);
+}
+[data-cat='brand'] {
+	--cat: var(--brand);
+	--cat-edge: var(--brand-edge);
+	--cat-soft: var(--accent-soft);
+}
+.box-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	flex-wrap: wrap;
+	padding: 22px 26px 4px;
+}
+.box-head h2,
+.box-head h3 {
+	margin: 0;
+	font-size: 1.3rem;
+}
+.box-body {
+	padding: 14px 26px 26px;
+}
+
+/* A solid coloured block: category stat tiles and feature cards. */
+.tile {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: 18px 20px 16px;
+	border-radius: var(--radius-sm);
+	background: var(--cat, var(--brand));
+	color: #fff;
+	border-bottom: 5px solid var(--cat-edge, var(--brand-edge));
+	min-width: 0;
+}
+.tile[data-cat='stats'] {
+	color: #2a2208;
+}
+.tile .label {
+	font-family: var(--display);
+	font-weight: 500;
+	font-size: 0.95rem;
+	opacity: 0.92;
+}
+.tile .value {
+	font-family: var(--display);
+	font-weight: 700;
+	font-size: 2rem;
+	line-height: 1.1;
+	font-variant-numeric: tabular-nums;
+}
+
+/* ---- Section pages: a heading block with the section's colour ------------ */
+.section-hero {
+	position: relative;
+	display: grid;
+	grid-template-columns: 1fr auto;
+	align-items: end;
+	gap: 6px 24px;
+	margin: 4px 0 18px;
+	padding-right: 8px;
+}
+.section-hero > * {
+	grid-column: 1;
+}
+.section-hero h1 {
+	margin: 0;
+	font-size: clamp(2.1rem, 4vw, 2.9rem);
+	font-weight: 700;
+}
+.section-hero p {
+	margin: 4px 0 0;
+	max-width: 60ch;
+	font-size: 1.05rem;
+}
+/* a chunky block in the section's colour, top right */
+.section-hero::after {
+	content: '';
+	grid-column: 2;
+	grid-row: 1 / span 3;
+	align-self: center;
+	width: 96px;
+	height: 64px;
+	border-radius: 16px;
+	background: var(--cat, var(--brand));
+	border-bottom: 7px solid var(--cat-edge, var(--brand-edge));
+	transform: rotate(-6deg);
+}
+@media (max-width: 600px) {
+	.section-hero::after {
+		width: 56px;
+		height: 40px;
+		border-radius: 12px;
+		border-bottom-width: 5px;
+	}
+}
+
+/* ---- Buttons: chunky pills that press down ------------------------------- */
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	min-height: 42px;
+	padding: 6px 22px;
+	border-radius: 999px;
+	border: 0;
+	border-bottom: 4px solid var(--brand-edge);
+	background: var(--brand);
+	color: var(--on-brand);
+	font-family: var(--display);
+	font-weight: 600;
+	font-size: 1rem;
+	cursor: pointer;
+	text-decoration: none;
+	white-space: nowrap;
+	transition: transform 0.12s, background 0.15s;
+}
+.btn:hover {
+	background: var(--brand-hover);
+	text-decoration: none;
+	transform: translateY(-1px);
+}
+.btn:active {
+	transform: translateY(2px);
+	border-bottom-width: 2px;
+}
+.btn.ghost {
+	background: var(--surface);
+	color: var(--ink);
+	border: 2px solid var(--border-strong);
+	border-bottom-width: 4px;
+}
+.btn.ghost:hover {
+	background: var(--surface-2);
+	border-color: var(--brand);
+}
+.btn.small {
+	min-height: 32px;
+	padding: 3px 14px;
+	font-size: 0.88rem;
+}
+.btn[disabled] {
+	opacity: 0.55;
+	cursor: default;
+	transform: none;
+}
+
+/* Segmented toggles (chart/table, interval) */
+.seg {
+	display: inline-flex;
+	gap: 2px;
+	border: 2px solid var(--border);
+	border-radius: 999px;
+	padding: 3px;
+	background: var(--surface-2);
+}
+.seg button {
+	border: 0;
+	background: transparent;
+	color: var(--ink-2);
+	font-family: var(--display);
+	font-size: 0.92rem;
+	font-weight: 600;
+	padding: 4px 14px;
+	border-radius: 999px;
+	cursor: pointer;
+	min-height: 30px;
+	transition: background 0.15s, color 0.15s;
+}
+.seg button:hover {
+	color: var(--ink);
+}
+.seg button[aria-pressed='true'] {
+	background: var(--brand);
+	color: var(--on-brand);
+	box-shadow: inset 0 -3px 0 var(--brand-edge);
+}
+
+/* Badges */
+.badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 2px 10px;
+	border-radius: 999px;
+	font-family: var(--display);
+	font-size: 0.8rem;
+	font-weight: 600;
+	line-height: 1.5;
+	background: var(--accent-soft);
+	color: var(--accent-ink);
+	white-space: nowrap;
+	vertical-align: middle;
+}
+.badge.neutral {
+	background: var(--surface-3);
+	color: var(--ink-2);
+}
+.badge.warn {
+	background: var(--warn-bg);
+	color: var(--warn-ink);
+}
+.badge.solid {
+	background: var(--brand);
+	color: var(--on-brand);
+}
+
+.muted {
+	color: var(--muted);
+}
+.small {
+	font-size: 0.88rem;
+}
+.num {
+	font-variant-numeric: tabular-nums;
+}
+.prewrap {
+	white-space: pre-line;
+	overflow-wrap: anywhere;
+}
+.visually-hidden {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* ---- Tables --------------------------------------------------------------- */
+.table-wrap {
+	overflow-x: auto;
+	max-width: 100%;
+}
+table.data {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.95rem;
+}
+table.data th,
+table.data td {
+	text-align: left;
+	padding: 12px 12px;
+	border-bottom: 1px solid var(--border);
+	vertical-align: middle;
+}
+table.data th {
+	font-family: var(--display);
+	font-size: 0.82rem;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--muted);
+	font-weight: 600;
+}
+table.data tbody tr:last-child td {
+	border-bottom: 0;
+}
+table.data td.r,
+table.data th.r {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}
+table.data tbody tr {
+	transition: background 0.12s;
+}
+table.data tbody tr:hover {
+	background: var(--surface-2);
+}
+
+/* ---- Skeletons -------------------------------------------------------------- */
+.sk {
+	background: linear-gradient(90deg, var(--surface-3) 25%, var(--surface-2) 50%, var(--surface-3) 75%);
+	background-size: 200% 100%;
+	animation: sk 1.4s ease-in-out infinite;
+	border-radius: var(--radius-sm);
+}
+@keyframes sk {
+	from {
+		background-position: 200% 0;
+	}
+	to {
+		background-position: -200% 0;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.sk {
+		animation: none;
+	}
+	.btn,
+	.btn:hover,
+	.btn:active {
+		transition: none;
+		transform: none;
+	}
+}
+
+/* ---- Thumbnail grids ---------------------------------------------------- */
+.grid {
+	display: grid;
+	gap: 22px 18px;
+	grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+}
+.grid.studios {
+	grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+}
+.grid.users {
+	grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+}
+
+/* ---- Small screens -------------------------------------------------------- */
+@media (max-width: 600px) {
+	:root {
+		--gutter: 16px;
+		--gap: 16px;
+		--section: 34px;
+		--radius: 16px;
+	}
+	h1 {
+		font-size: 2rem;
+	}
+	h2 {
+		font-size: 1.35rem;
+	}
+	.box-head {
+		padding: 18px 18px 2px;
+	}
+	.box-body {
+		padding: 12px 18px 20px;
+	}
+	.tile .value {
+		font-size: 1.6rem;
+	}
+	.grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 16px 12px;
+	}
+	.grid.users {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+/* ---- Rendered forum post HTML --------------------------------------------- */
+.post-html {
+	overflow-wrap: anywhere;
+	line-height: 1.6;
+}
+.post-html a {
+	font-weight: 500;
+}
+.post-html img {
+	max-width: 100%;
+	height: auto;
+	vertical-align: middle;
+}
+.post-html blockquote {
+	margin: 10px 0;
+	padding: 10px 14px;
+	background: var(--surface-2);
+	border: 2px solid var(--border);
+	border-left: 5px solid var(--c-forums);
+	border-radius: var(--radius-sm);
+}
+.post-html .bb-quote-author {
+	font-weight: 700;
+	margin: 0 0 4px;
+	font-size: 0.88rem;
+	color: var(--ink-2);
+}
+.post-html .bb-big {
+	font-size: 1.3em;
+}
+.post-html .bb-small {
+	font-size: 0.85em;
+}
+.post-html pre,
+.post-html code {
+	font-family: ui-monospace, Menlo, Consolas, monospace;
+	font-size: 0.88em;
+}
+.post-html pre {
+	overflow-x: auto;
+	background: var(--surface-2);
+	padding: 10px 12px;
+	border-radius: var(--radius-sm);
+	white-space: pre-wrap;
+}
+.post-html ul,
+.post-html ol {
+	padding-left: 1.4em;
+}
