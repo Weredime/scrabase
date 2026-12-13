@@ -91,7 +91,7 @@
 							<div>
 								<a href={topicHref(t.id)} class="title">{t.title ?? `Topic ${t.id}`}</a>
 								<span class="muted small"
-									>by <UserLink user={t.author} />{#if t.forum?.id} in <a href={forumHref(t.forum.id)}>{t.forum.name}</a>{/if}
+									>by <UserLink user={t.author} />{#if t.forum?.id}{' '}in <a href={forumHref(t.forum.id)}>{t.forum.name}</a>{/if}
 									· {num(t.reply_count ?? 0)} replies{#if t.last_post_at}{' '}· {ago(t.last_post_at)}{/if}</span
 								>
 							</div>
